@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- عنوان الصفحة الذي يظهر عند مشاركة الرابط على واتساب وغيره -->
+    <title>دعوة حفل زفاف | محمد & خلود</title>
+    <meta name="description" content="نتشرف بدعوتكم لحضور حفل زفاف محمد وخلود يوم الجمعة ١٩ مارس ٢٠٢٧ في قاعة لازوردي">
+
+    <!-- معاينة الرابط على واتساب وفيسبوك وتويتر -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="دعوة حفل زفاف | محمد &amp; خلود">
+    <meta property="og:description" content="نتشرف بدعوتكم لحضور حفل زفاف محمد وخلود يوم الجمعة ١٩ مارس ٢٠٢٧ في قاعة لازوردي">
+    <meta property="og:image" content="couple.jpeg">
+    <meta property="og:locale" content="ar_EG">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#C5A059">
+
+    <!-- استدعاء خطوط عربية أنيقة من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <!-- استدعاء Tailwind CSS للتنسيق السريع والمتجاوب -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- إعدادات الألوان والخطوط المخصصة -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ivory: '#FDFBF7',
+                        champagne: '#F5EBE0',
+                        blush: '#EFE2D6',
+                        gold: '#C5A059',
+                        goldDark: '#A6823E',
+                        espresso: '#2C2520',
+                        muted: '#6E6259'
+                    },
+                    fontFamily: {
+                        serif: ['Amiri', 'serif'],
+                        sans: ['Tajawal', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* تنسيقات عامة للصفحة */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #FDFBF7;
+            color: #2C2520;
+            font-family: 'Tajawal', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* تأثير الظهور التدريجي عند التمرير للأسفل (Scroll Reveal) */
+        .reveal {
+            opacity: 0;
+            transform: translateY(36px);
+            transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity, transform;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* تأخير بسيط للعناصر المتتالية */
+        .delay-100 { transition-delay: 120ms; }
+        .delay-200 { transition-delay: 240ms; }
+        .delay-300 { transition-delay: 360ms; }
+
+        /* إطار الصورة الرئيسي */
+        .photo-frame {
+            position: relative;
+            border-radius: 9999px 9999px 28px 28px;
+            padding: 10px;
+            background: linear-gradient(145deg, #FFFFFF, #F5EBE0);
+            box-shadow: 0 20px 50px rgba(197, 160, 89, 0.18), 0 4px 15px rgba(44, 37, 32, 0.05);
+            border: 1px solid rgba(197, 160, 89, 0.35);
+        }
+
+        .photo-frame-inner {
+            border-radius: 9999px 9999px 22px 22px;
+            overflow: hidden;
+            aspect-ratio: 3 / 4;
+            position: relative;
+        }
+
+        /* زينة الخلفية العائمة (بتلات ولمسات ذهبية) */
+        .floating-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0;
+            animation: floatDown linear infinite;
+        }
+
+        @keyframes floatDown {
+            0% {
+                transform: translateY(-10vh) rotate(0deg) translateX(0);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.6;
+            }
+            85% {
+                opacity: 0.5;
+            }
+            100% {
+                transform: translateY(110vh) rotate(360deg) translateX(25px);
+                opacity: 0;
+            }
+        }
+
+        /* حركة القلوب والورود المتطايرة عند الضغط على زر التهنئة */
+        .burst-heart {
+            position: fixed;
+            pointer-events: none;
+            z-index: 50;
+            font-size: 1.65rem;
+            animation: heartFly 2.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes heartFly {
+            0% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(0.4) rotate(0deg);
+            }
+            40% {
+                opacity: 1;
+                transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty) * 0.45)) scale(1.28) rotate(var(--rot));
+            }
+            100% {
+                opacity: 0;
+                transform: translate(calc(-50% + var(--tx) * 1.4), calc(-50% + var(--ty))) scale(0.9) rotate(calc(var(--rot) * 1.5));
+            }
+        }
+
+        /* حركة مؤشر النزول للأسفل */
+        @keyframes gentleBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(7px); }
+        }
+        .animate-gentle-bounce {
+            animation: gentleBounce 2.2s infinite ease-in-out;
+        }
+
+        /* زخرفة الخط الفاصل */
+        .ornament-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+        .ornament-divider::before,
+        .ornament-divider::after {
+            content: "";
+            height: 1px;
+            width: 60px;
+            background: linear-gradient(to left, transparent, #C5A059);
+        }
+        .ornament-divider::after {
+            background: linear-gradient(to right, transparent, #C5A059);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-gold/20 selection:text-espresso">
+
+    <!-- حاوية العناصر العائمة في الخلفية (بتلات ولمسات ذهبية) -->
+    <div id="particles-container" aria-hidden="true"></div>
+
+    <!-- رسالة "ألف مبروك لمحمد وخلود!" المنبثقة عند الضغط على زر التهنئة -->
+    <div id="congrats-banner" class="fixed top-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-500 transform -translate-y-4 w-[92%] max-w-sm">
+        <div class="bg-white/95 backdrop-blur-md border border-gold/40 shadow-xl rounded-2xl px-6 py-4 text-center">
+            <p class="font-serif text-2xl font-bold text-goldDark mb-1">ألف مبروك لمحمد وخلود! ✨❤️</p>
+            <p class="text-sm text-espresso/85">شكراً من القلب لمشاركتنا فرحتنا الغالية</p>
+        </div>
+    </div>
+
+    <!-- المحتوى الرئيسي للدعوة -->
+    <main class="relative z-10 max-w-lg mx-auto px-5 pb-20">
+
+        <!-- =========================================================
+             1. القسم الأول (Hero): صورة العروسين والأسماء
+             ========================================================= -->
+        <section class="min-h-[92vh] flex flex-col items-center justify-center text-center pt-10 pb-8">
+            
+            <!-- عبارة ترحيبية علوية -->
+            <p class="text-xs tracking-widest text-goldDark font-medium mb-2 reveal visible">
+                بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ
+            </p>
+            <p class="text-sm text-muted mb-6 reveal visible">
+                نتشرف بدعوتكم لمشاركتنا أسعد لحظات حياتنا
+            </p>
+
+            <!-- إطار صورة العريس والعروسة -->
+            <div class="w-64 sm:w-72 mx-auto mb-7 reveal visible">
+                <div class="photo-frame">
+                    <div class="photo-frame-inner bg-gradient-to-b from-champagne via-blush/60 to-ivory flex items-center justify-center">
+                        <!-- عرض الصورة المرفقة مباشرة داخل الإطار الرقيق مع بديل تلقائي إذا تعذر تحميلها -->
+                        <img 
+                            id="couple-photo"
+                            src="couple.jpeg" 
+                            onerror="this.style.display='none'; document.getElementById('couple-svg-placeholder').style.display='flex';"
+                            alt="صورة العريس والعروسة محمد وخلود" 
+                            class="w-full h-full object-cover object-top transition-transform duration-700 hover:scale-105"
+                        >
+
+                        <!-- رسمة SVG فنية افتراضية تظهر تلقائياً إذا لم تتوفر الصورة لأي سبب -->
+                        <div id="couple-svg-placeholder" style="display: none;" class="w-full h-full flex-col items-center justify-center p-4 text-center select-none relative">
+                            <svg viewBox="0 0 260 340" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="رسمة فنية لعريس وعروسة">
+                                <defs>
+                                    <radialGradient id="sunsetGlow" cx="50%" cy="32%" r="55%">
+                                        <stop offset="0%" stop-color="#C5A059" stop-opacity="0.28"/>
+                                        <stop offset="65%" stop-color="#E6CCB2" stop-opacity="0.12"/>
+                                        <stop offset="100%" stop-color="#FDFBF7" stop-opacity="0"/>
+                                    </radialGradient>
+                                    <linearGradient id="dressGrad" x1="155" y1="145" x2="155" y2="330" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#FFFFFF"/>
+                                        <stop offset="100%" stop-color="#EFE2D6"/>
+                                    </linearGradient>
+                                    <linearGradient id="suitGrad" x1="95" y1="140" x2="95" y2="330" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#3A312B"/>
+                                        <stop offset="100%" stop-color="#231D19"/>
+                                    </linearGradient>
+                                </defs>
+
+                                <!-- هالة ذهبية خلف العروسين -->
+                                <circle cx="130" cy="115" r="95" fill="url(#sunsetGlow)"/>
+                                <circle cx="130" cy="115" r="68" stroke="#C5A059" stroke-opacity="0.3" stroke-width="1" stroke-dasharray="4 4"/>
+
+                                <!-- قلوب ونجوم صغيرة -->
+                                <path d="M130 68C128.2 65.5 124 66 124 69.5C124 72.5 130 76.5 130 76.5C130 76.5 136 72.5 136 69.5C136 66 131.8 65.5 130 68Z" fill="#C5A059" fill-opacity="0.75"/>
+                                <circle cx="82" cy="82" r="2" fill="#C5A059" fill-opacity="0.6"/>
+                                <circle cx="178" cy="78" r="2.2" fill="#C5A059" fill-opacity="0.6"/>
+
+                                <!-- العريس (بظهره على اليسار) -->
+                                <!-- رأس وشعر العريس -->
+                                <circle cx="96" cy="116" r="18" fill="#D8B49A"/>
+                                <path d="M78 115C78 102 86 95 96 95C106 95 114 102 114 115C113 108 106 105 96 105C86 105 79 108 78 115Z" fill="#2C2520"/>
+                                <path d="M79 113C79 101 87 95 96 95C105 95 113 101 113 113C113 118 111 122 109 124C108 114 103 110 96 110C89 110 84 114 83 124C81 122 79 118 79 113Z" fill="#2C2520"/>
+                                <!-- بدلة العريس -->
+                                <path d="M68 152C68 141 78 136 96 136C114 136 123 142 124 154L128 245H66L68 152Z" fill="url(#suitGrad)"/>
+                                <!-- بنطلون العريس -->
+                                <path d="M71 243H95V332H74L71 243Z" fill="#231D19"/>
+                                <path d="M97 243H121L118 332H97V243Z" fill="#28211C"/>
+                                <!-- تفاصيل ظهر البدلة -->
+                                <line x1="96" y1="142" x2="96" y2="238" stroke="#4D423A" stroke-width="1"/>
+                                <!-- ذراع العريس يلتف برقة نحو العروسة -->
+                                <path d="M118 148C129 156 138 168 143 177" stroke="#2C2520" stroke-width="11" stroke-linecap="round"/>
+
+                                <!-- العروسة (بظهرها على اليمين) -->
+                                <!-- فستان الزفاف المنفوش من الخلف -->
+                                <path d="M141 144C141 138 148 135 157 135C166 135 173 138 173 144L178 188C198 225 212 282 216 332H106C112 282 124 225 137 188L141 144Z" fill="url(#dressGrad)" stroke="#C5A059" stroke-opacity="0.35" stroke-width="1"/>
+                                <!-- تفاصيل طيات الفستان -->
+                                <path d="M150 192C146 238 140 286 136 332" stroke="#DFCBB8" stroke-width="1.2"/>
+                                <path d="M164 192C170 238 178 286 184 332" stroke="#DFCBB8" stroke-width="1.2"/>
+                                <!-- حزام الفستان الذهبي الرقيق -->
+                                <path d="M138 186C150 189 164 189 176 186" stroke="#C5A059" stroke-width="2.5" stroke-linecap="round"/>
+
+                                <!-- رأس وتسريحة شعر العروسة -->
+                                <circle cx="157" cy="117" r="16" fill="#E3C3AC"/>
+                                <!-- شعر مرفوع أنيق -->
+                                <path d="M141 116C141 103 148 96 157 96C166 96 173 103 173 116C173 125 167 132 157 132C147 132 141 125 141 116Z" fill="#4A3525"/>
+                                <circle cx="157" cy="95" r="8" fill="#4A3525"/>
+                                <!-- إكسسوار شعر ذهبي -->
+                                <path d="M149 102C154 104 160 104 165 102" stroke="#C5A059" stroke-width="2" stroke-linecap="round"/>
+
+                                <!-- طرحة العروسة الشفافة المنسدلة من الخلف -->
+                                <path d="M148 103C133 142 124 218 122 315C145 322 175 322 198 315C194 218 183 142 166 103" fill="#FFFFFF" fill-opacity="0.52" stroke="#C5A059" stroke-opacity="0.28" stroke-width="1"/>
+
+                                <!-- نص لطيف أسفل الرسمة -->
+                                <text x="130" y="324" text-anchor="middle" fill="#A6823E" font-family="Tajawal, sans-serif" font-size="10" font-weight="500">
+                                    محمد &amp; خلود
+                                </text>
+                            </svg>
+                        </div>
+
+                        <!-- تدرج خفيف أسفل الصورة -->
+                        <div class="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-espresso/20 to-transparent pointer-events-none"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- أسماء العريس والعروسة -->
+            <div class="reveal visible">
+                <h1 class="font-serif text-4xl sm:text-5xl font-bold text-espresso tracking-wide leading-tight">
+                    <span id="groom-name">محمد</span>
+                    <span class="text-gold mx-2 font-normal italic">&amp;</span>
+                    <span id="bride-name">خلود</span>
+                </h1>
+                <div class="ornament-divider my-4">
+                    <span class="text-gold text-sm">✦</span>
+                </div>
+                <p class="text-base text-muted font-normal">
+                    دعوة لحضور حفل زفافنا
+                </p>
+            </div>
+
+            <!-- سهم صغير يشجع الزائر على النزول للأسفل -->
+            <a href="#date-section" aria-label="انزل للتفاصيل" class="mt-9 flex flex-col items-center text-goldDark/80 hover:text-goldDark transition-colors animate-gentle-bounce">
+                <span class="text-xs mb-1">اسحب لأسفل للتفاصيل</span>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+            </a>
+        </section>
+
+        <!-- =========================================================
+             2. القسم الثاني: ميعاد الفرح والكلام الحلو والعداد التنازلي
+             ========================================================= -->
+        <section id="date-section" class="py-12">
+            <div class="reveal bg-white/85 backdrop-blur-sm border border-gold/25 rounded-3xl p-7 sm:p-9 shadow-[0_12px_35px_rgba(44,37,32,0.04)] text-center">
+                
+                <!-- أيقونة تقويم رقيقة -->
+                <div class="w-12 h-12 mx-auto mb-4 rounded-full bg-champagne flex items-center justify-center text-goldDark">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                    </svg>
+                </div>
+
+                <span class="text-xs font-medium text-goldDark tracking-wider">موعدنا المنتظر</span>
+                
+                <!-- اليوم والتاريخ بوضوح -->
+                <h2 id="wedding-day" class="font-serif text-3xl sm:text-4xl font-bold text-espresso mt-2">
+                    الجمعة
+                </h2>
+                <p id="wedding-date-text" class="font-serif text-2xl sm:text-3xl text-goldDark font-bold mt-1">
+                    ١٩ مارس ٢٠٢٧
+                </p>
+                <p class="text-xs text-muted mt-1 tracking-widest" dir="ltr">19 / 03 / 2027</p>
+
+                <div class="ornament-divider my-5">
+                    <span class="text-gold text-xs">♥</span>
+                </div>
+
+                <!-- كلمتين حلوين من القلب -->
+                <p class="font-serif text-lg sm:text-xl leading-relaxed text-espresso/90 mb-7">
+                    "اليوم ده مش مجرد تاريخ في النتيجة.. ده أجمل يوم في عمرنا وبداية حكاية جديدة بنتمناها سوا. وفرحتنا مش هتكمل غير بوجودكم وسطنا، تشاركونا الضحكة والدعوة الحلوة."
+                </p>
+
+                <!-- عداد تنازلي حي ليوم الفرح 19 مارس 2027 الساعة 7:00 مساءً -->
+                <div class="grid grid-cols-4 gap-2 sm:gap-3 pt-2 border-t border-champagne">
+                    <div class="bg-ivory rounded-2xl py-3 px-1 border border-gold/15">
+                        <span id="cd-days" class="block font-serif text-2xl font-bold text-espresso">00</span>
+                        <span class="text-[11px] text-muted">يوم</span>
+                    </div>
+                    <div class="bg-ivory rounded-2xl py-3 px-1 border border-gold/15">
+                        <span id="cd-hours" class="block font-serif text-2xl font-bold text-espresso">00</span>
+                        <span class="text-[11px] text-muted">ساعة</span>
+                    </div>
+                    <div class="bg-ivory rounded-2xl py-3 px-1 border border-gold/15">
+                        <span id="cd-minutes" class="block font-serif text-2xl font-bold text-espresso">00</span>
+                        <span class="text-[11px] text-muted">دقيقة</span>
+                    </div>
+                    <div class="bg-ivory rounded-2xl py-3 px-1 border border-gold/15">
+                        <span id="cd-seconds" class="block font-serif text-2xl font-bold text-goldDark">00</span>
+                        <span class="text-[11px] text-muted">ثانية</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             3. القسم الثالث: تفاصيل القاعة ومكانها وزرار الـ GPS
+             ========================================================= -->
+        <section id="venue-section" class="py-8">
+            <div class="reveal bg-gradient-to-b from-champagne/70 to-white/90 border border-gold/30 rounded-3xl p-7 sm:p-9 shadow-[0_12px_35px_rgba(44,37,32,0.04)] text-center">
+                
+                <!-- أيقونة المكان -->
+                <div class="w-12 h-12 mx-auto mb-4 rounded-full bg-white flex items-center justify-center text-goldDark shadow-sm">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                </div>
+
+                <span class="text-xs font-medium text-goldDark">مكان الاحتفال</span>
+                
+                <!-- اسم القاعة بالعربي والإنجليزي -->
+                <h2 id="venue-name" class="font-serif text-2xl sm:text-3xl font-bold text-espresso mt-2">
+                    قاعة لازوردي
+                </h2>
+                <p class="text-sm font-medium text-goldDark tracking-wider mt-1" dir="ltr">
+                    Lazurde Wedding Hall
+                </p>
+
+                <!-- وقت بدء الحفل -->
+                <div class="inline-flex items-center gap-2 bg-white/90 border border-gold/20 rounded-full px-4 py-1.5 mt-5 text-sm text-espresso">
+                    <svg class="w-4 h-4 text-goldDark" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span>يبدأ الحفل الساعة <strong id="start-time">٧:٠٠ مساءً</strong></span>
+                </div>
+
+                <!-- زرار الـ GPS لفتح الخريطة مباشرة -->
+                <div class="mt-7">
+                    <a 
+                        id="gps-link"
+                        href="https://maps.app.goo.gl/dCCFzojoxRczWXuw5" 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center justify-center gap-3 w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-espresso hover:bg-goldDark text-ivory font-medium text-base shadow-lg shadow-espresso/15 transition-all duration-300 active:scale-95"
+                    >
+                        <!-- علامة الـ GPS -->
+                        <span class="flex items-center justify-center w-7 h-7 rounded-full bg-gold/25 text-gold">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/>
+                            </svg>
+                        </span>
+                        <span>افتح موقع القاعة على الـ GPS</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             4. القسم الرابع: جدول المواعيد بالترتيب (Timeline)
+             ========================================================= -->
+        <section id="timeline-section" class="py-12">
+            <div class="text-center mb-9 reveal">
+                <span class="text-xs font-medium text-goldDark">خطوة بخطوة معانا</span>
+                <h2 class="font-serif text-3xl font-bold text-espresso mt-1">مواعيد يومنا</h2>
+                <div class="ornament-divider mt-3">
+                    <span class="text-gold text-xs">✦</span>
+                </div>
+            </div>
+
+            <!-- الخط الزمني الرأسي -->
+            <div class="relative pr-8 space-y-6 before:content-[''] before:absolute before:top-3 before:bottom-3 before:right-3.5 before:w-[1.5px] before:bg-gradient-to-b before:from-gold/20 before:via-gold before:to-gold/20">
+                
+                <!-- الموعد الأول: الساعة 6:00 مساءً -->
+                <div class="reveal relative bg-white/90 border border-gold/20 rounded-2xl p-5 shadow-sm">
+                    <span class="absolute -right-[25px] top-6 w-4 h-4 rounded-full bg-ivory border-2 border-gold shadow-sm"></span>
+                    <div class="flex items-center justify-between mb-1.5">
+                        <span class="inline-block bg-champagne text-goldDark text-xs font-bold px-3 py-1 rounded-full">
+                            الساعة ٦:٠٠ مساءً
+                        </span>
+                        <span class="text-lg" aria-hidden="true">📸</span>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-espresso">التحرك من الكوافير والتصوير</h3>
+                    <p class="text-sm text-muted mt-1 leading-relaxed">
+                        انطلاق محمد وخلود من الكوافير وبداية جلسة التصوير لتوثيق أجمل لحظات اليوم.
+                    </p>
+                </div>
+
+                <!-- الموعد الثاني: الساعة 7:00 مساءً -->
+                <div class="reveal delay-100 relative bg-white/90 border border-gold/20 rounded-2xl p-5 shadow-sm">
+                    <span class="absolute -right-[25px] top-6 w-4 h-4 rounded-full bg-ivory border-2 border-gold shadow-sm"></span>
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="inline-block bg-champagne text-goldDark text-xs font-bold px-3 py-1 rounded-full">
+                                الساعة ٦:٠٠ مساءً
+                            </span>
+                            <span class="text-lg" aria-hidden="true">📸</span>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-espresso">التحرك من الكوافير</h3>
+                        <p class="text-sm text-muted mt-1 leading-relaxed">
+                            انطلاق محمد وخلود من الكوافير استعداداً لبدء أجمل ليلة في العمر.
+                        </p>
+                    </div>
+
+                    <!-- الموعد الثاني: الساعة 7:00 مساءً -->
+                    <div class="reveal delay-100 relative bg-white/90 border border-gold/20 rounded-2xl p-5 shadow-sm">
+                        <span class="absolute -right-[25px] top-6 w-4 h-4 rounded-full bg-ivory border-2 border-gold shadow-sm"></span>
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="inline-block bg-champagne text-goldDark text-xs font-bold px-3 py-1 rounded-full">
+                                الساعة ٧:٠٠ مساءً
+                            </span>
+                            <span class="text-lg" aria-hidden="true">🥂</span>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-espresso">بدء الاستقبال في قاعة لازوردي</h3>
+                        <p class="text-sm text-muted mt-1 leading-relaxed">
+                            نورتونا! بداية استقبال الأهل والأصدقاء والضيوف الكرام في قاعة لازوردي.
+                        </p>
+                    </div>
+
+                    <!-- الموعد الثالث: الساعة 8:00 مساءً -->
+                    <div class="reveal delay-200 relative bg-white/90 border border-gold/20 rounded-2xl p-5 shadow-sm">
+                        <span class="absolute -right-[25px] top-6 w-4 h-4 rounded-full bg-gold border-2 border-white shadow"></span>
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="inline-block bg-gold/15 text-goldDark text-xs font-bold px-3 py-1 rounded-full">
+                                الساعة ٨:٠٠ مساءً
+                            </span>
+                            <span class="text-lg" aria-hidden="true">💍</span>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-espresso">وجود العريس والعروسة</h3>
+                        <p class="text-sm text-muted mt-1 leading-relaxed">
+                            اللحظة اللي مستنيينها.. وجود محمد وخلود معانا وبداية الفرحة والاحتفال وسط أحلى ناس.
+                        </p>
+                    </div>
+
+            </div>
+        </section>
+
+        <!-- =========================================================
+             5. القسم الخامس: كلمتين ختام وزرار "مبروك" التفاعلي بالقلوب والورود
+             ========================================================= -->
+        <section id="celebrate-section" class="pt-6 pb-8 text-center">
+            <div class="reveal bg-white/90 border border-gold/30 rounded-3xl p-8 shadow-[0_15px_40px_rgba(197,160,89,0.12)]">
+                
+                <p class="font-serif text-xl sm:text-2xl text-espresso leading-relaxed mb-3">
+                    وجودكم معانا هو أجمل هدية في ليلة عمرنا
+                </p>
+                <p class="text-sm text-muted mb-7">
+                    دوس على الزرار وابعتلنا كلمة مبروك من قلبك ❤️
+                </p>
+
+                <!-- زرار التهنئة التفاعلي -->
+                <button 
+                    id="mabrouk-btn"
+                    type="button"
+                    class="group relative inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-gradient-to-r from-goldDark via-gold to-goldDark text-white font-bold text-lg shadow-lg shadow-gold/30 hover:shadow-xl hover:shadow-gold/40 transition-all duration-300 active:scale-95 cursor-pointer select-none"
+                >
+                    <span class="text-2xl transition-transform duration-300 group-hover:scale-125">❤️</span>
+                    <span>بارك للعروسين • ألف مبروك</span>
+                </button>
+
+                <!-- عداد القلوب والتهاني -->
+                <div class="mt-4 flex items-center justify-center gap-1.5 text-xs text-muted">
+                    <span>وصلنا</span>
+                    <span id="hearts-counter" class="font-bold text-goldDark text-sm">150</span>
+                    <span>تهنئة وقلب لمحمد وخلود</span>
+                </div>
+            </div>
+
+            <!-- تذييل بسيط -->
+            <footer class="mt-12 text-xs text-muted/80">
+                <p class="font-serif text-lg text-goldDark mb-1">محمد &amp; خلود</p>
+                <p>الجمعة ١٩ مارس ٢٠٢٧ • قاعة لازوردي ✨</p>
+            </footer>
+        </section>
+
+    </main>
+
+    <!-- =========================================================
+         الكود البرمجي (JavaScript) للتفاعلات والحركة
+         ========================================================= -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // 1. إعداد تاريخ الفرح للعداد التنازلي: 19 مارس 2027 الساعة 7:00 مساءً
+            const weddingDate = new Date('2027-03-19T19:00:00').getTime();
+
+            function updateCountdown() {
+                const now = new Date().getTime();
+                const distance = weddingDate - now;
+
+                const daysEl = document.getElementById('cd-days');
+                const hoursEl = document.getElementById('cd-hours');
+                const minutesEl = document.getElementById('cd-minutes');
+                const secondsEl = document.getElementById('cd-seconds');
+
+                if (distance <= 0) {
+                    daysEl.textContent = '00';
+                    hoursEl.textContent = '00';
+                    minutesEl.textContent = '00';
+                    secondsEl.textContent = '00';
+                    return;
+                }
+
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                daysEl.textContent = String(days).padStart(2, '0');
+                hoursEl.textContent = String(hours).padStart(2, '0');
+                minutesEl.textContent = String(minutes).padStart(2, '0');
+                secondsEl.textContent = String(seconds).padStart(2, '0');
+            }
+
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+
+            // 2. إظهار العناصر بسلاسة عند النزول لأسفل (Scroll Reveal)
+            const revealElements = document.querySelectorAll('.reveal');
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.14,
+                rootMargin: '0px 0px -30px 0px'
+            });
+
+            revealElements.forEach(el => revealObserver.observe(el));
+
+            // 3. إنشاء عناصر خفيفة عائمة في الخلفية (بتلات ولمسات ذهبية)
+            const particlesContainer = document.getElementById('particles-container');
+            const particleShapes = ['✦', '❀', '•', '✿', '♥'];
+            const particleColors = ['#C5A059', '#E6CCB2', '#D4A373', '#DDB892'];
+
+            function createBackgroundParticles() {
+                const count = 18;
+                for (let i = 0; i < count; i++) {
+                    const span = document.createElement('span');
+                    span.className = 'floating-particle';
+                    span.textContent = particleShapes[i % particleShapes.length];
+                    span.style.left = `${Math.random() * 100}vw`;
+                    span.style.fontSize = `${10 + Math.random() * 12}px`;
+                    span.style.color = particleColors[i % particleColors.length];
+                    span.style.animationDuration = `${12 + Math.random() * 14}s`;
+                    span.style.animationDelay = `${Math.random() * 10}s`;
+                    particlesContainer.appendChild(span);
+                }
+            }
+            createBackgroundParticles();
+
+            // 4. تفاعل زرار التهنئة وإطلاق القلوب والورود وكلمة "ألف مبروك لمحمد وخلود!"
+            const mabroukBtn = document.getElementById('mabrouk-btn');
+            const heartsCounterEl = document.getElementById('hearts-counter');
+            const congratsBanner = document.getElementById('congrats-banner');
+            
+            let heartsCount = parseInt(localStorage.getItem('mohamed_kholoud_hearts') || '150', 10);
+            heartsCounterEl.textContent = heartsCount;
+
+            let bannerTimeout;
+            const celebrationEmojis = ['❤️', '💖', '🌹', '🌸', '✨', '🤍', '💐', '🥂'];
+
+            mabroukBtn.addEventListener('click', (e) => {
+                // زيادة العداد
+                heartsCount++;
+                heartsCounterEl.textContent = heartsCount;
+                try {
+                    localStorage.setItem('mohamed_kholoud_hearts', heartsCount);
+                } catch (err) {
+                    // تجاهل الخطأ في حال تقييد التخزين
+                }
+
+                // تحديد مكان انطلاق القلوب والورود
+                const rect = mabroukBtn.getBoundingClientRect();
+                const originX = e.clientX || (rect.left + rect.width / 2);
+                const originY = e.clientY || (rect.top + rect.height / 2);
+
+                // إطلاق مجموعة قلوب وورود متطايرة
+                for (let i = 0; i < 16; i++) {
+                    const particle = document.createElement('span');
+                    particle.className = 'burst-heart';
+                    particle.textContent = celebrationEmojis[Math.floor(Math.random() * celebrationEmojis.length)];
+                    
+                    const tx = (Math.random() - 0.5) * 260;
+                    const ty = -150 - Math.random() * 210;
+                    const rot = (Math.random() - 0.5) * 70;
+
+                    particle.style.left = `${originX}px`;
+                    particle.style.top = `${originY}px`;
+                    particle.style.setProperty('--tx', `${tx}px`);
+                    particle.style.setProperty('--ty', `${ty}px`);
+                    particle.style.setProperty('--rot', `${rot}deg`);
+
+                    document.body.appendChild(particle);
+
+                    setTimeout(() => {
+                        particle.remove();
+                    }, 2300);
+                }
+
+                // إظهار رسالة "ألف مبروك لمحمد وخلود!" في أعلى الشاشة
+                congratsBanner.classList.remove('opacity-0', '-translate-y-4');
+                congratsBanner.classList.add('opacity-100', 'translate-y-0');
+
+                clearTimeout(bannerTimeout);
+                bannerTimeout = setTimeout(() => {
+                    congratsBanner.classList.remove('opacity-100', 'translate-y-0');
+                    congratsBanner.classList.add('opacity-0', '-translate-y-4');
+                }, 3200);
+            });
+        });
+    </script>
+</body>
+</html>
